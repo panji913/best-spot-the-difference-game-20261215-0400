@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tides — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Tides</h1>
+        <p>Spot the difference · three hand-drawn scenes</p>
+      </div>
+    </div>
+    <div id="hud" aria-label="Game status">
+      <div class="stat big"><label>Remaining</label><strong id="remaining">6</strong></div>
+      <div class="stat"><label>Found</label><strong id="found">0 / 6</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×1</strong></div>
+      <div class="stat time"><label>Time</label><strong id="clock">1:30</strong></div>
+    </div>
+  </header>
+
+  <section id="levelbar">
+    <div id="levels" role="tablist" aria-label="Scenes"></div>
+    <div id="timerwrap" aria-hidden="true"><div id="timerfill"></div></div>
+    <div id="actions">
+      <button id="hintBtn" type="button">💡 Hint <span id="hintsLeft">3</span></button>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
+      <button id="soundBtn" type="button">🔊 Sound</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+    </div>
+  </section>
+
+  <p id="message" role="status" aria-live="polite">Click either picture where the twins disagree. Wrong clicks cost 5 seconds.</p>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption><span class="tag">Original</span><span class="scene-name" id="nameLeft"></span></figcaption>
+      <canvas id="left" width="600" height="450" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <figcaption><span class="tag alt">Twin</span><span class="scene-name" id="nameRight"></span></figcaption>
+      <canvas id="right" width="600" height="450" aria-label="Twin picture. Click a difference."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="card">
+        <div id="cardIcon">🏆</div>
+        <h2 id="cardTitle">Scene complete!</h2>
+        <div id="stars" aria-hidden="true">★★★</div>
+        <p id="cardText"></p>
+        <div id="cardStats"></div>
+        <button id="cardBtn" type="button">Next scene →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Mouse</b> click a difference on either panel</span>
+    <span><b>Arrows + Enter</b> keyboard reticle</span>
+    <span><b>Tab</b> switch panel</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span><b>R</b> restart</span>
+    <span><b>M</b> mute</span>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
